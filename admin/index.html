@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NevaForge Admin</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #07080d;
+      --panel: #10131c;
+      --panel2: #151925;
+      --border: rgba(255,255,255,.09);
+      --text: #ffffff;
+      --muted: #9da3b4;
+      --accent: #6c63ff;
+      --cyan: #00d9ff;
+      --danger: #ff5263;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(108,99,255,.14),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 80% 30%,
+          rgba(0,217,255,.07),
+          transparent 30%
+        ),
+        var(--bg);
+      color: var(--text);
+    }
+
+    /* LOGIN */
+
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(16,19,28,.88);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.4);
+      backdrop-filter: blur(20px);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .brand h1 {
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .brand h1 span {
+      color: var(--cyan);
+    }
+
+    .brand p {
+      color: var(--muted);
+      margin-top: 9px;
+      font-size: 13px;
+    }
+
+    .security-icon {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(108,99,255,.12);
+      border: 1px solid rgba(108,99,255,.25);
+      font-size: 27px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      color: #dce0ea;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #090b11;
+      color: white;
+      outline: none;
+      transition: .2s;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,.1);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(
+        135deg,
+        var(--accent),
+        #4e8cff
+      );
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: .2s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .security-note {
+      margin-top: 22px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .error {
+      display: none;
+      margin-bottom: 15px;
+      padding: 11px;
+      border-radius: 9px;
+      background: rgba(255,82,99,.08);
+      border: 1px solid rgba(255,82,99,.2);
+      color: #ff8c99;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* DASHBOARD */
+
+    .dashboard {
+      display: none;
+      min-height: 100vh;
+    }
+
+    header {
+      height: 72px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7,8,13,.78);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-logo {
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .header-logo span {
+      color: var(--cyan);
+    }
+
+    .logout {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .logout:hover {
+      color: white;
+      border-color: var(--danger);
+    }
+
+    .content {
+      max-width: 1200px;
+      margin: auto;
+      padding: 50px 6%;
+    }
+
+    .welcome {
+      margin-bottom: 35px;
+    }
+
+    .welcome h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 23px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      margin-top: 12px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .admin-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .admin-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(108,99,255,.4);
+    }
+
+    .admin-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .admin-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .open-btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: rgba(108,99,255,.12);
+      border: 1px solid rgba(108,99,255,.2);
+      color: #aaa6ff;
+      font-size: 12px;
+    }
+
+    @media(max-width:800px) {
+
+      .stats {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .login-box {
+        padding: 28px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+<!-- LOGIN -->
+
+<div class="login-screen" id="loginScreen">
+
+  <div class="login-box">
+
+    <div class="brand">
+
+      <div class="security-icon">
+        ◈
+      </div>
+
+      <h1>
+        NEVA<span>FORGE</span>
+      </h1>
+
+      <p>
+        پنل مدیریت استودیو
+      </p>
+
+    </div>
+
+
+    <div class="error" id="error">
+      اطلاعات ورود صحیح نیست.
+    </div>
+
+
+    <div class="field">
+
+      <label>
+        نام کاربری
+      </label>
+
+      <input
+        id="username"
+        type="text"
+        autocomplete="username"
+        placeholder="نام کاربری"
+      >
+
+    </div>
+
+
+    <div class="field">
+
+      <label>
+        رمز عبور
+      </label>
+
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="رمز عبور"
+      >
+
+    </div>
+
+
+    <button
+      class="login-btn"
+      onclick="login()"
+    >
+      ورود به پنل
+    </button>
+
+
+    <div class="security-note">
+
+      این بخش مخصوص مدیریت NevaForge است.
+      سیستم احراز هویت واقعی در مرحله بعد
+      به سرور متصل خواهد شد.
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+
+  <header>
+
+    <div class="header-logo">
+      NEVA<span>FORGE</span> ADMIN
+    </div>
+
+    <button
+      class="logout"
+      onclick="logout()"
+    >
+      خروج
+    </button>
+
+  </header>
+
+
+  <main class="content">
+
+
+    <div class="welcome">
+
+      <h2>
+        پنل مدیریت
+      </h2>
+
+      <p>
+        مدیریت محتوای NevaForge Studio
+      </p>
+
+    </div>
+
+
+    <div class="stats">
+
+      <div class="stat">
+
+        <span>
+          بازی‌ها
+        </span>
+
+        <strong>
+          3
+        </strong>
+
+      </div>
+
+
+      <div class="stat">
+
+        <span>
+          پروژه‌ها
+        </span>
+
+        <strong>
+          2
+        </strong>
+
+      </div>
+
+
+      <div class="stat">
+
+        <span>
+          اخبار
+        </span>
+
+        <strong>
+          0
+        </strong>
+
+      </div>
+
+
+      <div class="stat">
+
+        <span>
+          وضعیت سایت
+        </span>
+
+        <strong>
+          Online
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <div class="admin-grid">
+
+
+      <div class="admin-card">
+
+        <h3>
+          بازی‌ها
+        </h3>
+
+        <p>
+          افزودن، حذف و ویرایش بازی‌های NevaForge.
+        </p>
+
+        <span class="open-btn">
+          به‌زودی
+        </span>
+
+      </div>
+
+
+      <div class="admin-card">
+
+        <h3>
+          پروژه‌ها
+        </h3>
+
+        <p>
+          مدیریت پروژه‌های استودیو و Neva AI.
+        </p>
+
+        <span class="open-btn">
+          به‌زودی
+        </span>
+
+      </div>
+
+
+      <div class="admin-card">
+
+        <h3>
+          اخبار
+        </h3>
+
+        <p>
+          انتشار اخبار و آپدیت‌های جدید استودیو.
+        </p>
+
+        <span class="open-btn">
+          به‌زودی
+        </span>
+
+      </div>
+
+
+      <div class="admin-card">
+
+        <h3>
+          تنظیمات سایت
+        </h3>
+
+        <p>
+          زبان، ظاهر و تنظیمات عمومی سایت.
+        </p>
+
+        <span class="open-btn">
+          به‌زودی
+        </span>
+
+      </div>
+
+
+      <div class="admin-card">
+
+        <h3>
+          امنیت
+        </h3>
+
+        <p>
+          مدیریت ورود، نشست‌ها و تنظیمات امنیتی.
+        </p>
+
+        <span class="open-btn">
+          به‌زودی
+        </span>
+
+      </div>
+
+
+      <div class="admin-card">
+
+        <h3>
+          آمار
+        </h3>
+
+        <p>
+          مشاهده آمار بازدید و عملکرد سایت.
+        </p>
+
+        <span class="open-btn">
+          به‌زودی
+        </span>
+
+      </div>
+
+
+    </div>
+
+  </main>
+
+</div>
+
+
+<script>
+
+  /*
+    توجه:
+    این بخش فعلاً فقط ظاهر و Prototype پنل است.
+    رمز واقعی نباید اینجا قرار بگیرد.
+    احراز هویت واقعی را در Cloudflare Worker
+    پیاده‌سازی خواهیم کرد.
+  */
+
+
+  function login() {
+
+    const username =
+      document.getElementById("username").value.trim();
+
+    const password =
+      document.getElementById("password").value;
+
+    const error =
+      document.getElementById("error");
+
+
+    /*
+      فعلاً فقط برای تست رابط کاربری:
+      هر دو فیلد باید پر باشند.
+    */
+
+    if (!username || !password) {
+
+      error.style.display = "block";
+
+      error.textContent =
+        "نام کاربری و رمز عبور را وارد کنید.";
+
+      return;
+
+    }
+
+
+    error.style.display = "none";
+
+
+    document.getElementById("loginScreen")
+      .style.display = "none";
+
+    document.getElementById("dashboard")
+      .style.display = "block";
+
+  }
+
+
+  function logout() {
+
+    document.getElementById("dashboard")
+      .style.display = "none";
+
+    document.getElementById("loginScreen")
+      .style.display = "flex";
+
+    document.getElementById("username")
+      .value = "";
+
+    document.getElementById("password")
+      .value = "";
+
+  }
+
+</script>
+
+
+</body>
+</html>
