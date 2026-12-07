@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,82 +13,96 @@
       padding: 0;
     }
 
+    :root {
+      --bg: #07080d;
+      --card: #10131c;
+      --border: rgba(255,255,255,.1);
+      --text: #fff;
+      --muted: #9da3b4;
+      --accent: #6c63ff;
+      --cyan: #00d9ff;
+    }
+
     html {
       scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #050507;
-      color: #fff;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(108,99,255,.15), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(0,217,255,.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Background */
-    body::before {
-      content: "";
-      position: fixed;
-      width: 500px;
-      height: 500px;
-      background: #5b2cff;
-      filter: blur(180px);
-      opacity: 0.18;
-      top: -180px;
-      left: -150px;
-      pointer-events: none;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      width: 450px;
-      height: 450px;
-      background: #00c8ff;
-      filter: blur(190px);
-      opacity: 0.12;
-      right: -180px;
-      bottom: -150px;
-      pointer-events: none;
-    }
-
-    /* Navbar */
     nav {
       position: fixed;
       top: 0;
-      width: 100%;
-      padding: 22px 7%;
+      left: 0;
+      right: 0;
+      height: 72px;
+      padding: 0 7%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      z-index: 100;
-      backdrop-filter: blur(15px);
-      background: rgba(5, 5, 7, 0.65);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      justify-content: space-between;
+      background: rgba(7,8,13,.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
     }
 
     .logo {
-      font-size: 21px;
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 1px;
     }
 
     .logo span {
-      color: #7b5cff;
+      color: var(--cyan);
     }
 
-    nav a {
-      color: #aaa;
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .links a {
+      color: var(--muted);
       text-decoration: none;
-      margin-left: 25px;
       font-size: 14px;
-      transition: 0.3s;
+      transition: .2s;
     }
 
-    nav a:hover {
-      color: #fff;
+    .links a:hover {
+      color: white;
     }
 
-    /* Hero */
+    #languageBtn {
+      background: rgba(255,255,255,.05);
+      color: white;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #languageBtn:hover {
+      border-color: var(--accent);
+      background: rgba(108,99,255,.15);
+    }
+
     .hero {
       min-height: 100vh;
       display: flex;
@@ -96,222 +110,181 @@
       justify-content: center;
       text-align: center;
       padding: 120px 20px 70px;
-      position: relative;
     }
 
     .hero-content {
-      max-width: 900px;
-      animation: fadeUp 1s ease;
+      max-width: 850px;
     }
 
-    .tag {
-      display: inline-block;
-      padding: 8px 15px;
-      border: 1px solid rgba(123,92,255,0.4);
-      border-radius: 30px;
-      color: #b7aaff;
-      font-size: 13px;
+    .hero h1 {
+      font-size: clamp(52px, 9vw, 100px);
+      font-weight: 900;
+      letter-spacing: -4px;
       margin-bottom: 25px;
-      background: rgba(123,92,255,0.07);
     }
 
-    h1 {
-      font-size: clamp(55px, 10vw, 125px);
-      line-height: 0.9;
-      font-weight: 950;
-      letter-spacing: -5px;
-      background: linear-gradient(90deg, #fff, #9d8cff, #5edcff);
+    .hero h1 span {
+      background: linear-gradient(90deg, white, var(--cyan), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero h2 {
-      margin-top: 25px;
-      font-size: clamp(18px, 3vw, 28px);
-      color: #aaa;
-      font-weight: 400;
-    }
-
     .hero p {
-      max-width: 650px;
-      margin: 22px auto 35px;
-      color: #777;
+      color: var(--muted);
+      font-size: 18px;
       line-height: 1.8;
+      max-width: 650px;
+      margin: auto;
     }
 
     .buttons {
       display: flex;
       justify-content: center;
       gap: 14px;
+      margin-top: 32px;
       flex-wrap: wrap;
     }
 
     .btn {
-      padding: 14px 25px;
-      border-radius: 12px;
       text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
+      color: white;
+      padding: 13px 22px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
     }
 
     .primary {
-      background: #fff;
-      color: #050507;
+      background: linear-gradient(135deg, var(--accent), #4e8cff);
+      border: none;
     }
 
-    .primary:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 15px 40px rgba(255,255,255,0.15);
-    }
-
-    .secondary {
-      border: 1px solid #333;
-      color: #fff;
-      background: rgba(255,255,255,0.03);
-    }
-
-    .secondary:hover {
-      border-color: #7b5cff;
-      transform: translateY(-4px);
-    }
-
-    /* Sections */
     section {
-      padding: 110px 7%;
-      position: relative;
+      padding: 100px 7%;
     }
 
-    .section-title {
-      font-size: 42px;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      color: #777;
+    .title {
+      text-align: center;
       margin-bottom: 45px;
     }
 
-    /* Cards */
+    .title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .title p {
+      color: var(--muted);
+    }
+
     .cards {
+      max-width: 1150px;
+      margin: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
     .card {
-      min-height: 220px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 28px;
-      border-radius: 20px;
-      background: linear-gradient(
-        145deg,
-        rgba(255,255,255,0.06),
-        rgba(255,255,255,0.015)
-      );
-      border: 1px solid rgba(255,255,255,0.08);
-      transition: 0.35s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      width: 160px;
-      height: 160px;
-      background: #7b5cff;
-      filter: blur(90px);
-      opacity: 0;
-      right: -50px;
-      top: -50px;
-      transition: 0.4s;
+      min-height: 210px;
+      transition: .3s;
     }
 
     .card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(123,92,255,0.5);
+      transform: translateY(-6px);
+      border-color: rgba(108,99,255,.5);
     }
 
-    .card:hover::before {
-      opacity: 0.25;
-    }
-
-    .icon {
-      font-size: 38px;
-      margin-bottom: 20px;
+    .tag {
+      display: inline-block;
+      color: #aaa6ff;
+      background: rgba(108,99,255,.12);
+      border: 1px solid rgba(108,99,255,.2);
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      margin-bottom: 18px;
     }
 
     .card h3 {
-      font-size: 22px;
-      margin-bottom: 12px;
+      font-size: 21px;
+      margin-bottom: 13px;
     }
 
     .card p {
-      color: #777;
-      line-height: 1.7;
+      color: var(--muted);
+      line-height: 1.8;
       font-size: 14px;
     }
 
-    /* About */
     .about {
       max-width: 850px;
+      margin: auto;
+      text-align: center;
     }
 
     .about p {
-      color: #888;
-      font-size: 18px;
+      color: var(--muted);
       line-height: 2;
     }
 
-    /* Footer */
     footer {
-      padding: 50px 7%;
-      border-top: 1px solid rgba(255,255,255,0.07);
+      border-top: 1px solid var(--border);
+      padding: 30px 7%;
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      color: #555;
+      align-items: center;
+      color: var(--muted);
       font-size: 13px;
     }
 
-    /* Animation */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .admin {
+      color: var(--muted);
+      text-decoration: none;
+      transition: .2s;
     }
 
-    /* Mobile */
-    @media (max-width: 700px) {
-      nav {
-        padding: 18px 5%;
+    .admin:hover {
+      color: white;
+    }
+
+    body.rtl {
+      direction: rtl;
+    }
+
+    body.rtl .links {
+      direction: rtl;
+    }
+
+    @media (max-width: 800px) {
+      .links {
+        display: none;
       }
 
-      nav .links {
-        display: none;
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        padding: 0 5%;
       }
 
       section {
         padding: 80px 5%;
       }
 
-      h1 {
-        letter-spacing: -3px;
-      }
-
-      .section-title {
-        font-size: 32px;
-      }
-
       footer {
+        flex-direction: column;
+        gap: 15px;
         text-align: center;
-        justify-content: center;
       }
     }
   </style>
@@ -319,161 +292,358 @@
 
 <body>
 
-  <nav>
-    <div class="logo">NEVA<span>FORGE</span></div>
+<nav>
+
+  <a href="#home" class="logo">
+    NEVA<span>FORGE</span>
+  </a>
+
+  <div class="nav-right">
 
     <div class="links">
-      <a href="#games">Games</a>
-      <a href="#ai">AI</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
+      <a href="#games" data-en="Games" data-fa="بازی‌ها">Games</a>
+      <a href="#ai" data-en="AI" data-fa="هوش مصنوعی">AI</a>
+      <a href="#projects" data-en="Projects" data-fa="پروژه‌ها">Projects</a>
+      <a href="#about" data-en="About" data-fa="درباره ما">About</a>
     </div>
-  </nav>
 
-  <main>
+    <button id="languageBtn">فارسی</button>
 
-    <section class="hero">
-      <div class="hero-content">
+  </div>
 
-        <div class="tag">GAMES • AI • DIGITAL PROJECTS</div>
+</nav>
 
-        <h1>NEVAFORGE</h1>
 
-        <h2>We build. You play. The future starts here.</h2>
+<section class="hero" id="home">
 
-        <p>
-          An independent studio creating games, artificial intelligence
-          and digital experiences.
-        </p>
+  <div class="hero-content">
 
-        <div class="buttons">
-          <a href="#games" class="btn primary">Explore Games</a>
-          <a href="#projects" class="btn secondary">Our Projects</a>
-        </div>
+    <h1>
+      NEVA<span>FORGE</span>
+    </h1>
 
-      </div>
-    </section>
+    <p
+      data-en="Games, AI and digital projects built for the future."
+      data-fa="بازی‌ها، هوش مصنوعی و پروژه‌های دیجیتال برای آینده."
+    >
+      Games, AI and digital projects built for the future.
+    </p>
 
-    <section id="games">
+    <div class="buttons">
 
-      <h2 class="section-title">Games</h2>
+      <a
+        href="#games"
+        class="btn primary"
+        data-en="Explore Games"
+        data-fa="مشاهده بازی‌ها"
+      >
+        Explore Games
+      </a>
 
-      <p class="section-subtitle">
-        Worlds we're building.
+      <a
+        href="#projects"
+        class="btn"
+        data-en="View Projects"
+        data-fa="مشاهده پروژه‌ها"
+      >
+        View Projects
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="games">
+
+  <div class="title">
+
+    <h2
+      data-en="Games"
+      data-fa="بازی‌ها"
+    >
+      Games
+    </h2>
+
+    <p
+      data-en="Worlds we build and bring to life."
+      data-fa="دنیاهایی که می‌سازیم و به آن‌ها زندگی می‌بخشیم."
+    >
+      Worlds we build and bring to life.
+    </p>
+
+  </div>
+
+
+  <div class="cards">
+
+    <div class="card">
+
+      <span
+        class="tag"
+        data-en="IN DEVELOPMENT"
+        data-fa="در حال توسعه"
+      >
+        IN DEVELOPMENT
+      </span>
+
+      <h3>سکوی آخر</h3>
+
+      <p
+        data-en="A mobile platformer adventure with unique stages, checkpoints and challenges."
+        data-fa="یک ماجراجویی پلتفرمر موبایلی با مراحل مختلف، چک‌پوینت‌ها و چالش‌های متنوع."
+      >
+        A mobile platformer adventure with unique stages, checkpoints and challenges.
       </p>
 
-      <div class="cards">
+    </div>
 
-        <div class="card">
-          <div class="icon">🎮</div>
-          <h3>سکوی آخر</h3>
-          <p>
-            A mobile platforming adventure with unique stages and worlds.
-          </p>
-        </div>
 
-        <div class="card">
-          <div class="icon">🧱</div>
-          <h3>Brix</h3>
-          <p>
-            A modern brick-breaker experience with multiple worlds.
-          </p>
-        </div>
+    <div class="card">
 
-        <div class="card">
-          <div class="icon">🌑</div>
-          <h3>سایه‌های خاموش</h3>
-          <p>
-            A mysterious atmospheric horror experience.
-          </p>
-        </div>
+      <span
+        class="tag"
+        data-en="IN DEVELOPMENT"
+        data-fa="در حال توسعه"
+      >
+        IN DEVELOPMENT
+      </span>
 
-      </div>
+      <h3>Brix</h3>
 
-    </section>
-
-    <section id="ai">
-
-      <h2 class="section-title">AI</h2>
-
-      <p class="section-subtitle">
-        Intelligence beyond the ordinary.
+      <p
+        data-en="A modern brick-breaker experience with multiple worlds and bosses."
+        data-fa="یک تجربه مدرن آجرشکن با دنیاها و باس‌های مختلف."
+      >
+        A modern brick-breaker experience with multiple worlds and bosses.
       </p>
 
-      <div class="cards">
+    </div>
 
-        <div class="card">
-          <div class="icon">🤖</div>
-          <h3>Neva AI</h3>
-          <p>
-            Our independent AI project, built to become more capable over time.
-          </p>
-        </div>
 
-        <div class="card">
-          <div class="icon">🧠</div>
-          <h3>Future Intelligence</h3>
-          <p>
-            Experiments with AI agents, tools and intelligent systems.
-          </p>
-        </div>
+    <div class="card">
 
-      </div>
+      <span
+        class="tag"
+        data-en="IN DEVELOPMENT"
+        data-fa="در حال توسعه"
+      >
+        IN DEVELOPMENT
+      </span>
 
-    </section>
+      <h3>سایه‌های خاموش</h3>
 
-    <section id="projects">
-
-      <h2 class="section-title">Projects</h2>
-
-      <p class="section-subtitle">
-        More than games.
+      <p
+        data-en="A mysterious mobile horror experience built around exploration and puzzles."
+        data-fa="یک تجربه ترسناک موبایلی مرموز با محوریت جست‌وجو و حل معما."
+      >
+        A mysterious mobile horror experience built around exploration and puzzles.
       </p>
 
-      <div class="cards">
+    </div>
 
-        <div class="card">
-          <div class="icon">🌐</div>
-          <h3>Web Projects</h3>
-          <p>
-            Websites and digital experiences created by NevaForge.
-          </p>
-        </div>
+  </div>
 
-        <div class="card">
-          <div class="icon">🧪</div>
-          <h3>Experiments</h3>
-          <p>
-            Experimental ideas, prototypes and things we're testing.
-          </p>
-        </div>
+</section>
 
-      </div>
 
-    </section>
+<section id="ai">
 
-    <section id="about">
+  <div class="title">
 
-      <div class="about">
+    <h2>AI</h2>
 
-        <h2 class="section-title">About NevaForge</h2>
+    <p
+      data-en="Building intelligent experiences."
+      data-fa="ساخت تجربه‌های هوشمند."
+    >
+      Building intelligent experiences.
+    </p>
 
-        <p>
-          NevaForge is an independent studio focused on games,
-          artificial intelligence and digital projects.
-          We experiment, build and turn ideas into real experiences.
-        </p>
+  </div>
 
-      </div>
 
-    </section>
+  <div class="cards">
 
-  </main>
+    <div class="card">
 
-  <footer>
-    <div>© 2026 NevaForge Studio</div>
-    <div>Games • AI • Digital Projects</div>
-  </footer>
+      <span class="tag">AI</span>
+
+      <h3>Neva AI</h3>
+
+      <p
+        data-en="An independent AI project designed to become a powerful digital assistant."
+        data-fa="یک پروژه مستقل هوش مصنوعی که برای تبدیل شدن به یک دستیار دیجیتال قدرتمند ساخته می‌شود."
+      >
+        An independent AI project designed to become a powerful digital assistant.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="projects">
+
+  <div class="title">
+
+    <h2
+      data-en="Projects"
+      data-fa="پروژه‌ها"
+    >
+      Projects
+    </h2>
+
+    <p
+      data-en="Experiments, ideas and digital products."
+      data-fa="ایده‌ها، آزمایش‌ها و محصولات دیجیتال."
+    >
+      Experiments, ideas and digital products.
+    </p>
+
+  </div>
+
+
+  <div class="cards">
+
+    <div class="card">
+
+      <span
+        class="tag"
+        data-en="DIGITAL PROJECT"
+        data-fa="پروژه دیجیتال"
+      >
+        DIGITAL PROJECT
+      </span>
+
+      <h3>NevaForge</h3>
+
+      <p
+        data-en="A growing studio focused on games, artificial intelligence and digital technology."
+        data-fa="یک استودیوی در حال رشد با تمرکز بر بازی، هوش مصنوعی و فناوری دیجیتال."
+      >
+        A growing studio focused on games, artificial intelligence and digital technology.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="about">
+
+  <div class="about">
+
+    <div class="title">
+
+      <h2
+        data-en="About NevaForge"
+        data-fa="درباره NevaForge"
+      >
+        About NevaForge
+      </h2>
+
+    </div>
+
+    <p
+      data-en="NevaForge Studio is an independent digital studio focused on creating games, AI systems and innovative digital projects. We build. You play. The future starts here."
+      data-fa="NevaForge Studio یک استودیوی مستقل دیجیتال است که روی ساخت بازی، سیستم‌های هوش مصنوعی و پروژه‌های نوآورانه دیجیتال تمرکز دارد. ما می‌سازیم. شما بازی می‌کنید. آینده از اینجا شروع می‌شود."
+    >
+      NevaForge Studio is an independent digital studio focused on creating games, AI systems and innovative digital projects. We build. You play. The future starts here.
+    </p>
+
+  </div>
+
+</section>
+
+
+<footer>
+
+  <div>
+    © 2026 NevaForge Studio
+  </div>
+
+  <a
+    href="/admin"
+    class="admin"
+    data-en="Admin"
+    data-fa="مدیریت"
+  >
+    Admin
+  </a>
+
+</footer>
+
+
+<script>
+
+  const languageBtn =
+    document.getElementById("languageBtn");
+
+  let language =
+    localStorage.getItem("nevaForgeLanguage") || "en";
+
+
+  function changeLanguage(lang) {
+
+    language = lang;
+
+    document.documentElement.lang = lang;
+
+    document.documentElement.dir =
+      lang === "fa" ? "rtl" : "ltr";
+
+    document.body.classList.toggle(
+      "rtl",
+      lang === "fa"
+    );
+
+
+    document
+      .querySelectorAll("[data-en]")
+      .forEach(element => {
+
+        element.textContent =
+          element.getAttribute(
+            lang === "fa" ? "data-fa" : "data-en"
+          );
+
+      });
+
+
+    languageBtn.textContent =
+      lang === "fa" ? "English" : "فارسی";
+
+
+    localStorage.setItem(
+      "nevaForgeLanguage",
+      lang
+    );
+
+  }
+
+
+  languageBtn.addEventListener(
+    "click",
+    () => {
+
+      changeLanguage(
+        language === "en" ? "fa" : "en"
+      );
+
+    }
+  );
+
+
+  changeLanguage(language);
+
+</script>
 
 </body>
 </html>
