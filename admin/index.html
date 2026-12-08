@@ -297,6 +297,12 @@
       border: 1px solid rgba(108,99,255,.2);
       color: #aaa6ff;
       font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .open-btn:hover {
+      background: rgba(108,99,255,.2);
     }
 
     @media(max-width:800px) {
@@ -500,6 +506,8 @@
     <div class="admin-grid">
 
 
+      <!-- GAMES -->
+
       <div class="admin-card">
 
         <h3>
@@ -510,12 +518,17 @@
           افزودن، حذف و ویرایش بازی‌های NevaForge.
         </p>
 
-        <span class="open-btn">
-          به‌زودی
-        </span>
+        <a
+          class="open-btn"
+          href="/admin/games.html"
+        >
+          مدیریت بازی‌ها
+        </a>
 
       </div>
 
+
+      <!-- PROJECTS -->
 
       <div class="admin-card">
 
@@ -534,6 +547,8 @@
       </div>
 
 
+      <!-- NEWS -->
+
       <div class="admin-card">
 
         <h3>
@@ -550,6 +565,8 @@
 
       </div>
 
+
+      <!-- SETTINGS -->
 
       <div class="admin-card">
 
@@ -568,6 +585,8 @@
       </div>
 
 
+      <!-- SECURITY -->
+
       <div class="admin-card">
 
         <h3>
@@ -584,6 +603,8 @@
 
       </div>
 
+
+      <!-- STATS -->
 
       <div class="admin-card">
 
